@@ -1,159 +1,117 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Rhythm Game - Encoder Tool</title>
+  <link rel="stylesheet" href="styles.css">
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background-color: #222;
-      line-height: 1.6;
-      padding: 20px;
-      color: white;
-    }
-
     .container {
-      max-width: 800px;
-      margin: 0 auto;
-      padding: 20px;
-      background-color: #333;
-      border-radius: 5px;
-      box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
-    h1,
-    h2 {
-      margin-bottom: 20px;
-      color: #4CAF50;
-    }
-
-    p {
-      margin-bottom: 15px;
-    }
-
-    .form-group {
-      margin-bottom: 20px;
+    h1 {
+      font-size: 20px;
+      font-weight: bold;
     }
 
     label {
       display: block;
-      margin-bottom: 5px;
+      margin-bottom: 6px;
       font-weight: bold;
+      font-size: 14px;
     }
 
     input[type="url"] {
       width: 100%;
-      padding: 10px;
-      border: 1px solid #555;
+      padding: 8px 10px;
+      border: 2px solid black;
       border-radius: 4px;
       font-size: 16px;
-      background-color: #444;
-      color: white;
+      font-family: Arial, sans-serif;
     }
 
-    button {
-      background-color: #4CAF50;
-      color: white;
-      border: none;
-      padding: 10px 15px;
-      border-radius: 4px;
-      cursor: pointer;
-      font-size: 16px;
+    input[type="url"]:focus {
+      outline: none;
+      border-color: #555;
     }
 
-    button:hover {
-      background-color: #45a049;
-    }
-
-    .result {
-      margin-top: 30px;
-      padding: 15px;
-      background-color: #444;
-      border-radius: 4px;
-      border-left: 4px solid #4CAF50;
+    #result {
       display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 16px;
+      border: 2px solid black;
+      border-radius: 6px;
     }
 
-    .encoded-text,
-    .rhythm-url {
-      padding: 10px;
-      background-color: #555;
-      border: 1px solid #666;
+    #result h2 {
+      font-size: 16px;
+    }
+
+    .code-block {
+      padding: 8px 10px;
+      border: 1px solid black;
       border-radius: 4px;
-      margin: 10px 0;
-      word-break: break-all;
       font-family: monospace;
-      color: #ddd;
+      font-size: 13px;
+      word-break: break-all;
+      background: #f5f5f5;
     }
 
-    .copy-btn {
-      background-color: #27ae60;
-      padding: 5px 10px;
-      margin-left: 5px;
-      font-size: 14px;
+    .row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
     }
 
-    .back-link {
-      margin-top: 20px;
-      display: inline-block;
-      color: #4CAF50;
-      text-decoration: none;
-    }
-
-    .back-link:hover {
-      text-decoration: underline;
+    .row .code-block {
+      flex: 1;
     }
 
     .note {
-      color: #ffcc00;
-      margin-top: 20px;
-      font-size: 0.9em;
+      font-size: 13px;
+      color: #555;
     }
   </style>
 </head>
-
 <body>
   <div class="container">
-    <h1>Rhythm Game - Encoder Tool</h1>
+    <h1>Encoder Tool</h1>
+    <p id="instructions">Enter a URL to generate a shareable rhythm game link.</p>
 
-    <p>Use this tool to encode your links and generate rhythm game URLs that you can share with others. Each encoded
-      link creates a unique rhythm pattern!</p>
-
-    <div class="form-group">
-      <label for="link-input">Enter the URL you want to encode:</label>
-      <input type="url" id="link-input" placeholder="https://example.com" required>
+    <div>
+      <label for="link-input">URL to encode:</label>
+      <input type="url" id="link-input" placeholder="https://example.com">
     </div>
 
-    <button id="encode-btn">Encode & Generate Rhythm Game URL</button>
+    <button id="encode-btn">Generate</button>
 
-    <div id="result" class="result">
+    <div id="result">
       <h2>Your Results</h2>
 
-      <p><strong>Base64 Encoded Link:</strong></p>
-      <div class="encoded-text" id="encoded-link"></div>
-      <button class="copy-btn" data-target="encoded-link">Copy</button>
+      <p><strong>Encoded:</strong></p>
+      <div class="row">
+        <div class="code-block" id="encoded-link"></div>
+        <button class="copy-btn" data-target="encoded-link">Copy</button>
+      </div>
 
-      <p><strong>Rhythm Game URL:</strong></p>
-      <div class="rhythm-url" id="rhythm-url"></div>
-      <button class="copy-btn" data-target="rhythm-url">Copy</button>
+      <p><strong>Game URL:</strong></p>
+      <div class="row">
+        <div class="code-block" id="rhythm-url"></div>
+        <button class="copy-btn" data-target="rhythm-url">Copy</button>
+      </div>
 
-      <p>
-        <a id="play-link" href="#" target="_blank">Click here to play the rhythm game</a> or share the URL with others.
-      </p>
+      <a id="play-link" href="#" target="_blank">Play the game</a>
 
-      <p class="note">Note: The encoded link determines the rhythm patterns. Longer links create more challenging
-        patterns!</p>
+      <p class="note">Longer URLs create more challenging patterns.</p>
     </div>
 
-    <a href="index.html" class="back-link">← Back to Rhythm Game</a>
+    <a href="index.html" class="encoder-link">← Back to game</a>
   </div>
 
   <script>
@@ -164,60 +122,38 @@
       const encodedLink = document.getElementById('encoded-link');
       const rhythmUrl = document.getElementById('rhythm-url');
       const playLink = document.getElementById('play-link');
-      const copyBtns = document.querySelectorAll('.copy-btn');
 
       encodeBtn.addEventListener('click', () => {
         const link = linkInput.value.trim();
-
         if (!link) {
           alert('Please enter a valid URL');
           return;
         }
-
-        // Encode the link to base64
         try {
           const encoded = btoa(link);
+          const baseUrl = window.location.href.substring(0, window.location.href.lastIndexOf('/') + 1);
+          const fullUrl = `${baseUrl}index.html?link=${encoded}`;
 
-          // Get current page URL and replace filename with index.html
-          const currentUrl = window.location.href;
-          const baseUrl = currentUrl.substring(0, currentUrl.lastIndexOf('/') + 1);
-          const fullRhythmUrl = `${baseUrl}index.html?link=${encoded}`;
-
-          // Update elements with results
           encodedLink.textContent = encoded;
-          rhythmUrl.textContent = fullRhythmUrl;
-          playLink.href = fullRhythmUrl;
-
-          // Show results
-          result.style.display = 'block';
+          rhythmUrl.textContent = fullUrl;
+          playLink.href = fullUrl;
+          result.style.display = 'flex';
         } catch (e) {
           alert('Error encoding the link. Make sure it uses valid characters.');
         }
       });
 
-      // Copy buttons functionality
-      copyBtns.forEach(btn => {
+      document.querySelectorAll('.copy-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          const targetId = btn.getAttribute('data-target');
-          const textToCopy = document.getElementById(targetId).textContent;
-
-          navigator.clipboard.writeText(textToCopy)
-            .then(() => {
-              // Change button text temporarily
-              const originalText = btn.textContent;
-              btn.textContent = 'Copied!';
-              setTimeout(() => {
-                btn.textContent = originalText;
-              }, 1500);
-            })
-            .catch(err => {
-              console.error('Could not copy text: ', err);
-              alert('Failed to copy text. Please try manually selecting and copying.');
-            });
+          const text = document.getElementById(btn.getAttribute('data-target')).textContent;
+          navigator.clipboard.writeText(text).then(() => {
+            const orig = btn.textContent;
+            btn.textContent = 'Copied!';
+            setTimeout(() => { btn.textContent = orig; }, 1500);
+          });
         });
       });
     });
   </script>
 </body>
-
 </html>
