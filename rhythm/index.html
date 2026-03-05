@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rhythm Surprise!</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="ui">
+      <div id="score-display">Score: 0</div>
+      <div id="feedback"></div>
+      <button id="start-button">Start Game</button>
+    </div>
+    <div id="game-container">
+      <div id="hit-zone"></div>
+    </div>
+    <div id="link-container" class="hidden">
+      <p>You did it!</p>
+      <a id="hidden-link" href="#" target="_blank"></a>
+    </div>
+    <div id="instructions">
+      <p>Hit circles as they cross the line</p>
+      <p class="instruction-keys">⌨ <strong>SPACE</strong> &nbsp;|&nbsp; 👆 Tap</p>
+    </div>
+    <p class="encoder-link">
+      <a href="encode.html">Create your own</a>
+    </p>
+    <script src="script.js"></script>
+  </body>
+</html>

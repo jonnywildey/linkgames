@@ -1,0 +1,132 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  gap: 12px;
+  min-height: 100vh;
+}
+
+#ui {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+#score-display {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+#feedback {
+  font-size: 18px;
+  min-width: 80px;
+  text-align: center;
+  font-weight: bold;
+}
+
+button {
+  padding: 8px 20px;
+  font-size: 16px;
+  background: white;
+  border: 2px solid black;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #eee;
+}
+
+#game-container {
+  width: 300px;
+  height: 500px;
+  background: white;
+  border: 2px solid black;
+  position: relative;
+  overflow: hidden;
+}
+
+#hit-zone {
+  position: absolute;
+  bottom: 60px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: black;
+  opacity: 0.3;
+}
+
+.note {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2px solid black;
+  left: 50%;
+  transform: translateX(-50%);
+  top: -55px;
+}
+
+#link-container {
+  text-align: center;
+  padding: 16px 24px;
+  border: 2px solid black;
+  border-radius: 6px;
+  display: none;
+}
+
+#link-container.hidden {
+  display: none;
+}
+
+#hidden-link {
+  color: black;
+  font-weight: bold;
+  word-break: break-all;
+  display: inline-block;
+  margin-top: 8px;
+}
+
+#instructions {
+  text-align: center;
+  font-size: 14px;
+  color: #555;
+  line-height: 1.8;
+}
+
+.instruction-keys {
+  font-size: 16px;
+  color: #333;
+}
+
+/* Hit ripple animation */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid black;
+  pointer-events: none;
+  animation: ripple-out 0.4s ease-out forwards;
+}
+
+@keyframes ripple-out {
+  0%   { width: 50px; height: 50px; opacity: 0.8; transform: translate(-50%, 0); }
+  100% { width: 110px; height: 110px; opacity: 0; transform: translate(-50%, -30px); }
+}
+
+.encoder-link {
+  font-size: 13px;
+  color: #555;
+}
+
+.encoder-link a {
+  color: black;
+}
