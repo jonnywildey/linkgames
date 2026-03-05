@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Rhythm Surprise!</title>
+        <link rel="stylesheet" href="styles.css" />
+    </head>
+
+    <body>
+        <h1>Rhythm Surprise!</h1>
+        <div id="container">
+            <div id="game-container">
+                <div id="track"></div>
+                <div id="hit-zone"></div>
+                <div id="perfect-line"></div>
+            </div>
+            <div id="screen-right">
+                <div id="progress-container">
+                    <div id="progress-bar"></div>
+                </div>
+                <div id="score-display">Score: 0</div>
+                <div id="feedback"></div>
+                <p id="instructions">
+                    Hit the spacebar when notes reach the hit zone!
+                </p>
+                <div id="controls">
+                    <div id="key-indicator">SPACE</div>
+                </div>
+                <button id="start-button">Start Game</button>
+            </div>
+            <!-- Add progress bar elements -->
+            <div id="link-container" class="hidden">
+                <p>Congratulations! You've completed the rhythm challenge!</p>
+                <a id="hidden-link" href="#" target="_blank"
+                    >Here's your surprise link</a
+                >
+            </div>
+        </div>
+        <p class="encoder-link">
+            Want to create your own rhythm game?
+            <a href="encode.html">Use the encoder tool</a>
+        </p>
+
+        <script src="script.js"></script>
+    </body>
+</html>
